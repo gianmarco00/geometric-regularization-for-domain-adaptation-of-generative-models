@@ -1,0 +1,122 @@
+{
+ "format": "selected-seed-sample-archive/1",
+ "task": "emnist",
+ "task_label": "MNIST → EMNIST",
+ "sample_set": "all",
+ "seed": 17,
+ "source_file": "ablations/vae_mnist_selected_seeds/results/curated_samples/emnist_run_all_seed_17.json",
+ "salt": 6492375402731868841,
+ "latent_dim": 16,
+ "rendering": "image = Vae.generate_images(n, z) = sigmoid(decoder(z)), values in [0, 1], LoRA adapters enabled; shown in grayscale with vmin=0, vmax=1",
+ "models": [
+  {
+   "column": 1,
+   "slug": "source-vae",
+   "label": "Source VAE",
+   "role": "source",
+   "run_number": "none",
+   "method": "Source VAE (pretrained on MNIST, no adaptation)",
+   "configuration": null,
+   "model_id": null,
+   "lora": false,
+   "checkpoint": "runs/vae_mnist_lr_0.001_29_jul_1606_B_beta_1.7_LD_16/checkpoints/best.pt",
+   "sha256": "9fb90dd92e163e4478a899e83c675d1117ce9c2ae1a3d1fd1e1f861d84636866"
+  },
+  {
+   "column": 2,
+   "slug": "ordinary-lora",
+   "label": "Ordinary LoRA",
+   "role": "ordinary_lora",
+   "run_number": "vanilla",
+   "method": "Vanilla LoRA",
+   "configuration": "η=0",
+   "model_id": "ab3338655f",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/emnist/vanilla_seed_17_ab3338655f/checkpoints/best.pt",
+   "sha256": "1c14635683311ce4a9801c1e164cabf6fc9889a9a8fcf2bafa9aee19463d2e98"
+  },
+  {
+   "column": 3,
+   "slug": "trans-fingerprint",
+   "label": "Trans. fingerprint",
+   "role": "regularized",
+   "run_number": "14",
+   "method": "Transformation fingerprint",
+   "configuration": "η=100000, M=20, s=0.75, trace on",
+   "model_id": "e767235f9b",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/emnist/14_seed_17_e767235f9b/checkpoints/best.pt",
+   "sha256": "6b48ab7fff2776c18cef3e0f80cd20344d7652fd3b0a0c178649ddfc114e726b"
+  },
+  {
+   "column": 4,
+   "slug": "target-geometry-full",
+   "label": "Full",
+   "role": "regularized",
+   "run_number": "16",
+   "method": "Target geometry, full",
+   "configuration": "η=10, B=32, dual LR=0.1",
+   "model_id": "cb1b54ab24",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/emnist/16_seed_17_cb1b54ab24/checkpoints/best.pt",
+   "sha256": "857a99e14e4f2697b9118bc74dfed2663121b5c334b21e4c0744fb3948db9627"
+  },
+  {
+   "column": 5,
+   "slug": "target-geometry-target-only",
+   "label": "Target only",
+   "role": "regularized",
+   "run_number": "18",
+   "method": "Target geometry, target only",
+   "configuration": "η=1000, B=32, dual LR=0.001",
+   "model_id": "a3b6470eb6",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/emnist/18_seed_17_a3b6470eb6/checkpoints/best.pt",
+   "sha256": "3f6320f5f4b25441720bc5f12cb6f5ed3670e790b1363e4e6250e988276eb6d9"
+  }
+ ],
+ "samples": [
+  {
+   "sample_id": 30,
+   "latent": [
+    -1.0198246240615845,
+    -1.3069617748260498,
+    2.290680408477783,
+    -0.39503350853919983,
+    -0.814764678478241,
+    -0.7223853468894958,
+    0.7760217785835266,
+    -1.6763250827789307,
+    0.7792643904685974,
+    -0.2018745094537735,
+    0.029270606115460396,
+    -0.07258735597133636,
+    0.4053356349468231,
+    -1.464048147201538,
+    -0.020636826753616333,
+    0.3738953173160553
+   ]
+  },
+  {
+   "sample_id": 101,
+   "latent": [
+    0.32298800349235535,
+    -0.5259873270988464,
+    0.30389878153800964,
+    1.1229428052902222,
+    0.5718597769737244,
+    -0.13608066737651825,
+    -1.2264260053634644,
+    -0.7790698409080505,
+    0.04979364573955536,
+    -2.6928555965423584,
+    -0.46186065673828125,
+    -0.7334752678871155,
+    0.47897791862487793,
+    -0.8006172180175781,
+    0.944379448890686,
+    -0.294705867767334
+   ]
+  }
+ ]
+}

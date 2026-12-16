@@ -1,0 +1,164 @@
+{
+ "format": "selected-seed-sample-archive/1",
+ "task": "upper_emnist",
+ "task_label": "MNIST → upper EMNIST",
+ "sample_set": "all",
+ "seed": 73,
+ "source_file": "ablations/vae_mnist_selected_seeds/results/curated_samples/upper_emnist_run_all_seed_73.json",
+ "salt": 3977862963306541894,
+ "latent_dim": 16,
+ "rendering": "image = Vae.generate_images(n, z) = sigmoid(decoder(z)), values in [0, 1], LoRA adapters enabled; shown in grayscale with vmin=0, vmax=1",
+ "models": [
+  {
+   "column": 1,
+   "slug": "source-vae",
+   "label": "Source VAE",
+   "role": "source",
+   "run_number": "none",
+   "method": "Source VAE (pretrained on MNIST, no adaptation)",
+   "configuration": null,
+   "model_id": null,
+   "lora": false,
+   "checkpoint": "runs/vae_mnist_lr_0.001_29_jul_1606_B_beta_1.7_LD_16/checkpoints/best.pt",
+   "sha256": "9fb90dd92e163e4478a899e83c675d1117ce9c2ae1a3d1fd1e1f861d84636866"
+  },
+  {
+   "column": 2,
+   "slug": "ordinary-lora",
+   "label": "Ordinary LoRA",
+   "role": "ordinary_lora",
+   "run_number": "vanilla",
+   "method": "Vanilla LoRA",
+   "configuration": "η=0",
+   "model_id": "4ea5419b39",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/upper_emnist/vanilla_seed_73_4ea5419b39/checkpoints/best.pt",
+   "sha256": "23bd18437f900ef71b0c88392563366ff74c633b13a5b21dee126767a3ad343b"
+  },
+  {
+   "column": 3,
+   "slug": "trans-fingerprint",
+   "label": "Trans. fingerprint",
+   "role": "regularized",
+   "run_number": "20",
+   "method": "Transformation fingerprint",
+   "configuration": "η=100000, M=20, s=0.75, trace on",
+   "model_id": "45d8d4ec98",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/upper_emnist/20_seed_73_45d8d4ec98/checkpoints/best.pt",
+   "sha256": "726b7542dc2c6fcc6299e2d75b822c7a57606be9ba7f769290ad79f26f1fe210"
+  },
+  {
+   "column": 4,
+   "slug": "target-geometry-full",
+   "label": "Full",
+   "role": "regularized",
+   "run_number": "10",
+   "method": "Target geometry, full",
+   "configuration": "η=10, B=32, dual LR=0.1",
+   "model_id": "78e6b02804",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/upper_emnist/10_seed_73_78e6b02804/checkpoints/best.pt",
+   "sha256": "8f3fcd271a1d9175d061a9b42a61934a883aa1195be1cdc6052826f0263fbee8"
+  },
+  {
+   "column": 5,
+   "slug": "target-geometry-target-only",
+   "label": "Target only",
+   "role": "regularized",
+   "run_number": "12",
+   "method": "Target geometry, target only",
+   "configuration": "η=1000, B=32, dual LR=0.001",
+   "model_id": "ddf6cdd6a8",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/upper_emnist/12_seed_73_ddf6cdd6a8/checkpoints/best.pt",
+   "sha256": "a6bb0b07df31e3f51e93f54d1f753c315c264f994a6af8c1505c75326ef8d035"
+  }
+ ],
+ "samples": [
+  {
+   "sample_id": 3,
+   "latent": [
+    -0.1470218449831009,
+    -1.9594871997833252,
+    0.9806380271911621,
+    -0.7328548431396484,
+    0.0659838542342186,
+    -0.14962562918663025,
+    -0.05689823254942894,
+    0.17489469051361084,
+    0.20374128222465515,
+    -1.5398766994476318,
+    0.03444071114063263,
+    -1.995535969734192,
+    0.7125404477119446,
+    -1.3933066129684448,
+    1.225378155708313,
+    -0.15040746331214905
+   ]
+  },
+  {
+   "sample_id": 23,
+   "latent": [
+    0.3453899919986725,
+    1.5906039476394653,
+    0.75334632396698,
+    -0.36873793601989746,
+    -1.9685026407241821,
+    0.3195675313472748,
+    1.1029002666473389,
+    0.4646797478199005,
+    -0.8097490668296814,
+    -0.8858328461647034,
+    0.356722354888916,
+    0.34224995970726013,
+    0.9004482626914978,
+    0.23587681353092194,
+    0.27436134219169617,
+    1.2982743978500366
+   ]
+  },
+  {
+   "sample_id": 24,
+   "latent": [
+    -1.4037013053894043,
+    -1.251055121421814,
+    -0.43011146783828735,
+    0.26359426975250244,
+    0.4140690267086029,
+    1.913934588432312,
+    -0.5700362324714661,
+    -0.0858716368675232,
+    -0.024965675547719002,
+    -0.9501137137413025,
+    -0.7046337127685547,
+    -0.6186026334762573,
+    -1.2601536512374878,
+    1.2817438840866089,
+    0.5515839457511902,
+    -1.9762235879898071
+   ]
+  },
+  {
+   "sample_id": 25,
+   "latent": [
+    -0.8486811518669128,
+    1.2861201763153076,
+    1.0658864974975586,
+    0.5622780323028564,
+    -0.7618154287338257,
+    -2.383173704147339,
+    1.2445138692855835,
+    0.8449290990829468,
+    0.06678995490074158,
+    0.9076353311538696,
+    1.220568060874939,
+    1.51444673538208,
+    0.26984813809394836,
+    -2.5699124336242676,
+    -2.2632319927215576,
+    -0.3668223023414612
+   ]
+  }
+ ]
+}

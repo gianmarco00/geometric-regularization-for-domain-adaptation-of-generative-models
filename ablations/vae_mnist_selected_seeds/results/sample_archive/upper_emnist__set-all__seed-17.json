@@ -1,0 +1,143 @@
+{
+ "format": "selected-seed-sample-archive/1",
+ "task": "upper_emnist",
+ "task_label": "MNIST → upper EMNIST",
+ "sample_set": "all",
+ "seed": 17,
+ "source_file": "ablations/vae_mnist_selected_seeds/results/curated_samples/upper_emnist_run_all_seed_17.json",
+ "salt": 1463087848725584408,
+ "latent_dim": 16,
+ "rendering": "image = Vae.generate_images(n, z) = sigmoid(decoder(z)), values in [0, 1], LoRA adapters enabled; shown in grayscale with vmin=0, vmax=1",
+ "models": [
+  {
+   "column": 1,
+   "slug": "source-vae",
+   "label": "Source VAE",
+   "role": "source",
+   "run_number": "none",
+   "method": "Source VAE (pretrained on MNIST, no adaptation)",
+   "configuration": null,
+   "model_id": null,
+   "lora": false,
+   "checkpoint": "runs/vae_mnist_lr_0.001_29_jul_1606_B_beta_1.7_LD_16/checkpoints/best.pt",
+   "sha256": "9fb90dd92e163e4478a899e83c675d1117ce9c2ae1a3d1fd1e1f861d84636866"
+  },
+  {
+   "column": 2,
+   "slug": "ordinary-lora",
+   "label": "Ordinary LoRA",
+   "role": "ordinary_lora",
+   "run_number": "vanilla",
+   "method": "Vanilla LoRA",
+   "configuration": "η=0",
+   "model_id": "886c8d94bb",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/upper_emnist/vanilla_seed_17_886c8d94bb/checkpoints/best.pt",
+   "sha256": "0dca35a15b74a4c140bf54a9c7648385d387e279bfa712a4fd3732c4c75233ea"
+  },
+  {
+   "column": 3,
+   "slug": "trans-fingerprint",
+   "label": "Trans. fingerprint",
+   "role": "regularized",
+   "run_number": "20",
+   "method": "Transformation fingerprint",
+   "configuration": "η=100000, M=20, s=0.75, trace on",
+   "model_id": "e80901cfa5",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/upper_emnist/20_seed_17_e80901cfa5/checkpoints/best.pt",
+   "sha256": "c00a18c2f5cc86ffd4d261e76e72fb53fd35404756b1ad8bcd247a23337641cc"
+  },
+  {
+   "column": 4,
+   "slug": "target-geometry-full",
+   "label": "Full",
+   "role": "regularized",
+   "run_number": "10",
+   "method": "Target geometry, full",
+   "configuration": "η=10, B=32, dual LR=0.1",
+   "model_id": "8fb0cf2040",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/upper_emnist/10_seed_17_8fb0cf2040/checkpoints/best.pt",
+   "sha256": "2245a79552717c82116ef72bf0c9a7ea0ffd7c9b43da518ea103954ea6405728"
+  },
+  {
+   "column": 5,
+   "slug": "target-geometry-target-only",
+   "label": "Target only",
+   "role": "regularized",
+   "run_number": "12",
+   "method": "Target geometry, target only",
+   "configuration": "η=1000, B=32, dual LR=0.001",
+   "model_id": "7ff7ab941f",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/upper_emnist/12_seed_17_7ff7ab941f/checkpoints/best.pt",
+   "sha256": "bf2ca5f1bb0043d11d3d680a0f261de2a2b4b7ac71d39d053f2c42d49d141cf7"
+  }
+ ],
+ "samples": [
+  {
+   "sample_id": 122,
+   "latent": [
+    0.7236611843109131,
+    -1.1483429670333862,
+    -0.6266672015190125,
+    -0.05967467650771141,
+    -0.08331088721752167,
+    0.2528655230998993,
+    0.5056430101394653,
+    -0.4770510494709015,
+    0.628101646900177,
+    -1.1344995498657227,
+    -1.4379550218582153,
+    -1.1776001453399658,
+    -0.2344275414943695,
+    0.35564950108528137,
+    -1.248921513557434,
+    2.1242334842681885
+   ]
+  },
+  {
+   "sample_id": 132,
+   "latent": [
+    -1.7268171310424805,
+    0.6244108080863953,
+    -0.02352229505777359,
+    -0.1911536455154419,
+    1.453166127204895,
+    -1.749779462814331,
+    0.20066937804222107,
+    1.9420396089553833,
+    -0.5525538325309753,
+    -1.0759214162826538,
+    0.8396930694580078,
+    -0.20430153608322144,
+    0.8453585505485535,
+    -1.5382412672042847,
+    -0.848842978477478,
+    -0.08724649250507355
+   ]
+  },
+  {
+   "sample_id": 136,
+   "latent": [
+    0.8759096264839172,
+    0.11613280326128006,
+    0.3793809413909912,
+    0.5885228514671326,
+    0.029828891158103943,
+    -1.5150766372680664,
+    -0.7269842624664307,
+    -1.2541412115097046,
+    -0.633949339389801,
+    -2.118713617324829,
+    -0.4166404902935028,
+    1.6384611129760742,
+    0.2673499882221222,
+    0.4341336190700531,
+    1.0677070617675781,
+    -1.5936390161514282
+   ]
+  }
+ ]
+}

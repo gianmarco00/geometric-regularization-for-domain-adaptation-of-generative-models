@@ -1,0 +1,29 @@
+base_config: config/lora_vae_mnist_upper_emnist.yaml
+ablation:
+  regularizer_mode: target_geometry
+  output_dir: ablations/vae_mnist_upper_emnist_target_geometry
+  parallel_models: 5
+  seeds:
+  - 42
+  eta_values:
+  - 10.0
+  - 100.0
+  - 1000.0
+  - 5000.0
+  geometry_batch_sizes:
+  - 32
+  - 64
+  dual_learning_rates:
+  - 0.001
+  - 0.01
+  - 0.1
+  controls:
+  - view: source_only
+    eta: 100.0
+    geometry_batch_size: 64
+  visual_seed: 123
+  fid_seed: 123
+  fid_batch_size: 512
+  num_qualitative_images: 6
+  source_label: MNIST source
+  target_label: EMNIST digit-like letters target

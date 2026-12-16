@@ -1,0 +1,143 @@
+{
+ "format": "selected-seed-sample-archive/1",
+ "task": "emnist",
+ "task_label": "MNIST → EMNIST",
+ "sample_set": "all",
+ "seed": 73,
+ "source_file": "ablations/vae_mnist_selected_seeds/results/curated_samples/emnist_run_all_seed_73.json",
+ "salt": 2766556430906640957,
+ "latent_dim": 16,
+ "rendering": "image = Vae.generate_images(n, z) = sigmoid(decoder(z)), values in [0, 1], LoRA adapters enabled; shown in grayscale with vmin=0, vmax=1",
+ "models": [
+  {
+   "column": 1,
+   "slug": "source-vae",
+   "label": "Source VAE",
+   "role": "source",
+   "run_number": "none",
+   "method": "Source VAE (pretrained on MNIST, no adaptation)",
+   "configuration": null,
+   "model_id": null,
+   "lora": false,
+   "checkpoint": "runs/vae_mnist_lr_0.001_29_jul_1606_B_beta_1.7_LD_16/checkpoints/best.pt",
+   "sha256": "9fb90dd92e163e4478a899e83c675d1117ce9c2ae1a3d1fd1e1f861d84636866"
+  },
+  {
+   "column": 2,
+   "slug": "ordinary-lora",
+   "label": "Ordinary LoRA",
+   "role": "ordinary_lora",
+   "run_number": "vanilla",
+   "method": "Vanilla LoRA",
+   "configuration": "η=0",
+   "model_id": "e161eba6fc",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/emnist/vanilla_seed_73_e161eba6fc/checkpoints/best.pt",
+   "sha256": "c4cce4c91b2a5dcc134cf4c9d787de20454b4a2b9bbee7eb26c6e450422fdfc3"
+  },
+  {
+   "column": 3,
+   "slug": "trans-fingerprint",
+   "label": "Trans. fingerprint",
+   "role": "regularized",
+   "run_number": "14",
+   "method": "Transformation fingerprint",
+   "configuration": "η=100000, M=20, s=0.75, trace on",
+   "model_id": "c75bbb9ce7",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/emnist/14_seed_73_c75bbb9ce7/checkpoints/best.pt",
+   "sha256": "63e2dce3c40eccd85c4768a247345d64345dda10ffecdf6f262b61655d86cd12"
+  },
+  {
+   "column": 4,
+   "slug": "target-geometry-full",
+   "label": "Full",
+   "role": "regularized",
+   "run_number": "16",
+   "method": "Target geometry, full",
+   "configuration": "η=10, B=32, dual LR=0.1",
+   "model_id": "ee5631f053",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/emnist/16_seed_73_ee5631f053/checkpoints/best.pt",
+   "sha256": "bcd4842904b3bd3d777c433f905608f8345a842f78a4f0b1c1787ac0f8eb6038"
+  },
+  {
+   "column": 5,
+   "slug": "target-geometry-target-only",
+   "label": "Target only",
+   "role": "regularized",
+   "run_number": "18",
+   "method": "Target geometry, target only",
+   "configuration": "η=1000, B=32, dual LR=0.001",
+   "model_id": "94db50e73c",
+   "lora": true,
+   "checkpoint": "ablations/vae_mnist_selected_seeds/models/emnist/18_seed_73_94db50e73c/checkpoints/best.pt",
+   "sha256": "7606c4631fafedb286b5ff113ab85e9f8d2fa305a030940bbf812485ed75d59c"
+  }
+ ],
+ "samples": [
+  {
+   "sample_id": 7,
+   "latent": [
+    -0.08322268724441528,
+    0.08161859214305878,
+    1.0594992637634277,
+    -0.6404335498809814,
+    -0.9961374998092651,
+    -0.20284675061702728,
+    1.4809694290161133,
+    0.7738898992538452,
+    1.7807501554489136,
+    2.2577497959136963,
+    -1.0320072174072266,
+    0.5445858836174011,
+    1.6582372188568115,
+    0.0698823481798172,
+    -1.5473753213882446,
+    -0.9659133553504944
+   ]
+  },
+  {
+   "sample_id": 27,
+   "latent": [
+    -1.317487359046936,
+    -1.4651143550872803,
+    -1.887561321258545,
+    0.2603719234466553,
+    -0.16314619779586792,
+    0.5066518187522888,
+    0.3590027391910553,
+    0.19402644038200378,
+    0.2607533931732178,
+    -0.02160969190299511,
+    -0.5110964775085449,
+    -0.14107906818389893,
+    -0.8783487677574158,
+    0.4467920958995819,
+    -1.2647535800933838,
+    0.0049516186118125916
+   ]
+  },
+  {
+   "sample_id": 104,
+   "latent": [
+    -1.434398889541626,
+    0.5738378763198853,
+    1.5922220945358276,
+    -1.0921306610107422,
+    -1.3730112314224243,
+    -0.7472068667411804,
+    -0.42048943042755127,
+    -0.945344865322113,
+    0.2917013466358185,
+    -0.3971292972564697,
+    -0.770846426486969,
+    0.17295992374420166,
+    -0.16125285625457764,
+    1.5573710203170776,
+    -0.6507542133331299,
+    -0.7049347758293152
+   ]
+  }
+ ]
+}

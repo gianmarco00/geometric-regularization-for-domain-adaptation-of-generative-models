@@ -1,0 +1,23 @@
+[project]
+name = "domain_knowledge_analysis"
+version = "0.1.0"
+description = "Regularized LoRA adaptation of variational autoencoders that preserves source-domain knowledge"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "torchvision",
+    "torchmetrics",
+    "torch-fidelity",
+    "pyyaml",
+    "tensorboard",
+    "tqdm",
+    "pytest",
+    "scipy",
+    "numpy",
+    "matplotlib",
+    "pillow",
+    "medmnist",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
